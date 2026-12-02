@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}MachuaTech{% endblock %} · MachuaTech</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.jpg') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="boat"><path d="M10 50 H110 L95 68 H25Z" fill="#0B2C4D"/><rect x="48" y="30" width="26" height="20" fill="#337AB7"/><rect x="54" y="35" width="6" height="7" fill="#fff"/><rect x="64" y="35" width="6" height="7" fill="#fff"/><path d="M80 50 V14" stroke="#0B2C4D" stroke-width="3"/><path d="M80 16 L100 40 H80Z" fill="#F38221"/></g>
+  <g id="cargo"><path d="M0 50 H170 L150 70 H15Z" fill="#0B2C4D"/><rect x="20" y="30" width="22" height="20" fill="#337AB7"/><rect x="50" y="34" width="26" height="16" fill="#F38221"/><rect x="78" y="34" width="26" height="16" fill="#EF4444"/><rect x="106" y="34" width="26" height="16" fill="#337AB7"/></g>
+</defs></svg>
+<header class="nav">
+  <a href="{{ url_for('home') }}" class="brand"><img src="{{ url_for('static', filename='logo.jpg') }}" alt="MachuaTech"></a>
+  <nav><a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">Home</a><a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a><a href="{{ url_for('problem') }}" class="{{ 'active' if request.endpoint == 'problem' }}">The Problem</a><a href="{{ url_for('neerpehra') }}" class="{{ 'active' if request.endpoint == 'neerpehra' }}">NeerPehra</a><a href="{{ url_for('founders') }}" class="{{ 'active' if request.endpoint == 'founders' }}">Founders</a></nav>
+  <a class="btn orange sm" href="{{ url_for('neerpehra') }}">Explore Solution</a>
+</header>
+{% block content %}{% endblock %}
+<section class="banner">
+  <h2>Safer Waters for Every Indian Fisherman</h2>
+  <p>A MachuaTech Initiative (2026)</p>
+  <a class="btn orange" href="{{ url_for('neerpehra') }}">Learn More About Our Prototype</a>
+</section>
+<footer>
+  <div class="fgrid">
+    <div><img src="{{ url_for('static', filename='logo.jpg') }}" alt="MachuaTech" class="flogo"><p>Every fisherman deserves to return home...</p></div>
+    <div><h4>Navigate</h4><a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('about') }}">About</a><a href="{{ url_for('problem') }}">The Problem</a><a href="{{ url_for('neerpehra') }}">NeerPehra</a><a href="{{ url_for('founders') }}">Founders</a></div>
+    <div><h4>Connect With Us</h4><a href="mailto:machuatech@gmail.com">machuatech@gmail.com</a>
+      <a href="https://instagram.com/machuatech" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> @machuatech</a><span>India</span></div>
+  </div>
+  <p class="copy">© 2026 MachuaTech. Built for Dassault Systèmes Seed the Future Entrepreneurs.</p>
+</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

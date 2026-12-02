@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Protecting Every Voyage at Sea{% endblock %}
+{% block content %}
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <span class="pill">Every fisherman deserves to return home...</span>
+    <h1>Protecting Every Voyage at Sea</h1>
+    <p class="sub">Introducing <b>NeerPehra</b> (Surakshit Safar, Har Baar)—a low-cost, all-in-one maritime safety console designed to keep small Indian fishing vessels visible, balanced, and connected.</p>
+    <div class="actions"><a class="btn orange" href="{{ url_for('neerpehra') }}">Explore Our Solution</a><a class="btn outline" href="{{ url_for('founders') }}">Meet the Team</a></div>
+  </div>
+  <div class="sea">
+    <div class="sonar"><i></i><i></i><i></i></div>
+    <svg class="hero-boat" viewBox="0 0 120 80"><use href="#boat"/></svg>
+    <a href="#explore" class="cue">Scroll to explore<span></span></a>
+    <svg class="waves w1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#337AB7" opacity=".4" d="M0 60 C240 10 480 110 720 60 S1200 10 1440 60 V120 H0Z"/></svg>
+    <svg class="waves w2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#337AB7" d="M0 80 C300 30 520 120 800 75 S1250 40 1440 85 V120 H0Z"/></svg>
+    <svg class="waves w3" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#0B2C4D" d="M0 100 C300 70 600 125 900 95 S1300 80 1440 105 V120 H0Z"/></svg>
+  </div>
+</section>
+<section id="explore" class="section">
+  <p class="eyebrow">Explore</p>
+  <h2>Everything about NeerPehra</h2>
+  <div class="cards">
+    <a class="card" href="{{ url_for('about') }}"><div class="ico">⚓</div><h3>About MachuaTech</h3><p>Our mission and goal.</p></a>
+    <a class="card" href="{{ url_for('problem') }}"><div class="ico">🌊</div><h3>The Problem</h3><p>Five dangers small fishing vessels face.</p></a>
+    <a class="card" href="{{ url_for('neerpehra') }}"><div class="ico">📡</div><h3>NeerPehra</h3><p>The console, live demos and prototype gallery.</p></a>
+    <a class="card" href="{{ url_for('founders') }}"><div class="ico">👥</div><h3>Founders</h3><p>The six students behind the venture.</p></a>
+  </div>
+</section>
+{% endblock %}

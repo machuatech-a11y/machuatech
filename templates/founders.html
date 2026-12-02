@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Founders{% endblock %}
+{% block content %}
+<section id="founders" class="section">
+  <p class="eyebrow">Meet the Founders</p>
+  <h2>The team behind MachuaTech</h2>
+  <div class="cards three">
+    {% for name, role in founders %}
+    <article class="card founder">
+      <div class="avatar"><span>{{ name|initials }}</span>
+        <img src="{{ url_for('static', filename='founders/' ~ (name|slug) ~ '.jpg') }}" alt="{{ name }}" onerror="this.remove()"></div>
+      <h3>{{ name }}</h3><p>{{ role }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

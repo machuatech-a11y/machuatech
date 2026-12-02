@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}NeerPehra{% endblock %}
+{% block content %}
+<section id="neerpehra" class="section">
+  <p class="eyebrow">The NeerPehra System</p>
+  <h2>Surakshit Safar, Har Baar</h2>
+  <div class="grid2 top">
+    <div class="render">
+      <svg viewBox="0 0 400 300">
+        <path d="M200 40 L350 110 L200 180 L50 110Z" fill="#fff" stroke="#0B2C4D" stroke-width="3"/>
+        <path d="M50 110 L200 180 V250 L50 180Z" fill="#337AB7" stroke="#0B2C4D" stroke-width="3"/>
+        <path d="M350 110 L200 180 V250 L350 180Z" fill="#0B2C4D" stroke="#0B2C4D" stroke-width="3"/>
+        <path d="M120 100 L230 60 L290 90 L180 130Z" fill="#cfe8ff" stroke="#0B2C4D" stroke-width="2"/>
+        <circle id="led-g" cx="95" cy="150" r="7" fill="#10B981"/><circle id="led-y" cx="120" cy="162" r="7" fill="#F59E0B"/><circle id="led-r" cx="145" cy="174" r="7" fill="#EF4444"/>
+        <ellipse cx="275" cy="190" rx="34" ry="14" fill="#9b1c1c"/><ellipse cx="275" cy="180" rx="34" ry="14" fill="#EF4444"/><text x="275" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" transform="rotate(-6 275 185)">SOS</text>
+      </svg>
+      <small>3D CAD Model Placeholder: NeerPehra Single Fixed Console</small>
+    </div>
+    <ol class="steps">
+      {% for t, d in protections %}
+      <li><span>{{ loop.index }}</span><div><h3>{{ t }}</h3><p>{{ d }}</p></div></li>
+      {% endfor %}
+    </ol>
+  </div>
+
+  <div class="grid2 demos">
+    <div class="demo">
+      <h3>Collision-Risk Simulator</h3>
+      <div class="status" id="cs-status">SAFE</div>
+      <svg viewBox="0 0 600 160" class="scene">
+        <rect width="600" height="160" fill="#eaf4fc"/><path d="M0 110 Q75 95 150 110 T300 110 T450 110 T600 110 V160 H0Z" fill="#337AB7" opacity=".5"/>
+        <g transform="translate(40 40) scale(.9)"><use href="#boat"/></g>
+        <g id="cargo-g"><use href="#cargo" transform="scale(1.1)"/></g>
+      </svg>
+      <label>Cargo ship distance: <b id="cs-dist">6.0</b> nautical miles
+        <input type="range" id="cs-range" min="2" max="100" value="60"></label>
+      <p class="hint" id="cs-msg">Drag to move the cargo ship closer.</p>
+    </div>
+    <div class="demo">
+      <h3>Boat Stability Demo</h3>
+      <div class="status" id="st-status">NORMAL SWELL</div>
+      <svg viewBox="0 0 600 160" class="scene">
+        <rect width="600" height="160" fill="#eaf4fc"/>
+        <g id="tilt-g"><g transform="translate(240 20) scale(1.2)"><use href="#boat"/></g></g>
+        <path d="M0 110 Q75 90 150 110 T300 110 T450 110 T600 110 V160 H0Z" fill="#337AB7" opacity=".7"/>
+      </svg>
+      <div class="btns"><button data-m="swell">Normal swell</button><button data-m="danger">Dangerous tilt</button><button data-m="capsize">Capsize</button></div>
+      <p class="hint" id="st-msg">Routine rocking is ignored.</p>
+    </div>
+  </div>
+</section>
+<section class="section alt">
+  <p class="eyebrow">Prototype & Design</p>
+  <h2>Design & Prototyping Journey</h2>
+  <div class="cards three">
+    {% for t, s in gallery %}
+    <article class="card"><div class="phbox"><span>{{ s }}<br><small>Image placeholder</small></span></div><h3>{{ t }}</h3></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

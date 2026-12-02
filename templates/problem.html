@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}The Problem{% endblock %}
+{% block content %}
+<section id="problem" class="section alt">
+  <p class="eyebrow">The Problem</p>
+  <h2>Dangers faced by small fishing vessels</h2>
+  <div class="cards">
+    {% for icon, title, text in problems %}
+    <article class="card"><div class="ico">{{ icon }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
